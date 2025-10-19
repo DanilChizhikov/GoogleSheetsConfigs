@@ -11,12 +11,12 @@ namespace DTech.GoogleSheetsConfigs.Editor
 		public static IReadOnlyList<ScriptableSheet> GetOrderedSheets()
 		{
 			List<ScriptableSheet> result = new();
-			string[] guids = AssetDatabase.FindAssets($"t:{nameof(ScriptableObject)}");
+			string[] guids = AssetDatabase.FindAssets($"t:{nameof(ScriptableSheet)}");
 			foreach (string guid in guids)
 			{
 				string path = AssetDatabase.GUIDToAssetPath(guid);
-				var scriptableObject = AssetDatabase.LoadAssetAtPath<ScriptableObject>(path);
-				if (scriptableObject is ScriptableSheet sheet)
+				var sheet = AssetDatabase.LoadAssetAtPath<ScriptableSheet>(path);
+				if (sheet != null)
 				{
 					result.Add(sheet);
 				}

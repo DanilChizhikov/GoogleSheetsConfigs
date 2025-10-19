@@ -43,14 +43,13 @@ namespace DTech.GoogleSheetsConfigs.Editor
 			{
 				if (_instance == null)
 				{
-					string[] guids = AssetDatabase.FindAssets($"t:ScriptableObject");
+					string[] guids = AssetDatabase.FindAssets($"t:{nameof(GoogleSheetSettings)}");
 					foreach (string guid in guids)
 					{
 						string path = AssetDatabase.GUIDToAssetPath(guid);
-						var scriptableObject = AssetDatabase.LoadAssetAtPath<ScriptableObject>(path);
-						if (scriptableObject is GoogleSheetSettings settings)
+						_instance = AssetDatabase.LoadAssetAtPath<GoogleSheetSettings>(path);
+						if (_instance != null)
 						{
-							_instance = settings;
 							break;
 						}
 					}
