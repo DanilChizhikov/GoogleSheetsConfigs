@@ -1,0 +1,25 @@
+{
+  "name": "com.dtech.google-sheets-configs",
+  "displayName": "Google Sheets Configs",
+  "version": "0.1.0",
+  "unity": "2022.3",
+  "description": "The package helps for download configs from Google Sheets",
+  "keywords": [
+    "google",
+    "sheets",
+    "configs",
+    "google sheets",
+    "google sheets configs"
+  ],
+  "category": "Tools",
+  "author": "DTech",
+  "repository": {
+    "type": "git",
+    "url": "ssh://github.com:DanilChizhikov/GoogleSheetsConfigs.git",
+    "directory": "com.dtech"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com/@DanilChizhikov"
+  },
+  "license": "MIT"
+}
