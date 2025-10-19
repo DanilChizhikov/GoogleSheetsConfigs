@@ -4,7 +4,7 @@ using UnityEngine;
 namespace DTech.GoogleSheetsConfigs.Editor
 {
 	[CreateAssetMenu(menuName = "DTech/Google Sheets Configs/Sheet Settings", fileName = nameof(GoogleSheetSettings))]
-	public sealed class GoogleSheetSettings : ScriptableObject
+	internal sealed class GoogleSheetSettings : ScriptableObject
 	{
 
 		[SerializeField, Tooltip("Application name for Google Sheets API")]

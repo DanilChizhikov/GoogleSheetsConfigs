@@ -15,42 +15,67 @@ namespace DTech.GoogleSheetsConfigs.Editor
 {
 	internal static class GoogleSheetService
 	{
+		private const string TokenName = "DtechGoogleSheetsToken";
+		
 		private static readonly string[] _scopes = new[]
 		{
 			SheetsService.Scope.Spreadsheets
 		};
-		
-		public static SheetsService Service { get; private set; }
 
-		private static string _tokenPath;
+		public static bool IsAuthed { get; private set; }
+
+		private static string TokenPath
+		{
+			get
+			{
+				string path = Application.dataPath.Replace("Assets", string.Empty);
+				return Path.Combine(path, TokenName);
+			}
+		}
+
+		private static SheetsService _service;
+
+		static GoogleSheetService()
+		{
+			if (Directory.Exists(TokenPath))
+			{
+				AuthGoogle();
+			}
+		}
 
 		[MenuItem("Tools/DTech/Google Sheets Configs/Auth")]
 		public static void AuthGoogle()
 		{
+			if (IsAuthed)
+			{
+				return;
+			}
+			
 			GoogleSheetSettings settings = GoogleSheetSettings.Instance;
 			if (settings == null)
 			{
 				Debug.LogError($"{nameof(GoogleSheetSettings)} is not found!");
 				return;
 			}
-
-			string path = Application.dataPath.Replace("Assets", string.Empty);
-			_tokenPath = Path.Combine(path, "googlesheets_token");
+			
 			if (!TryAuthorization(settings, out UserCredential credential))
 			{
 				return;
 			}
 
-			Service = new SheetsService(new BaseClientService.Initializer
+			var initializer = new BaseClientService.Initializer
 			{
 				HttpClientInitializer = credential,
 				ApplicationName = settings.ApplicationName,
-			});
+			};
+
+			_service = new SheetsService(initializer);
+			IsAuthed = true;
 		}
 		
 		public static SpreadsheetsResource.ValuesResource.GetRequest GetValuesRequest(string tableId, string range)
 		{
-			return Service.Spreadsheets.Values.Get(tableId, range);
+			return _service.Spreadsheets.Values.Get(tableId, range);
 		}
 
 		private static bool TryAuthorization(GoogleSheetSettings settings, out UserCredential credential)
@@ -68,7 +93,7 @@ namespace DTech.GoogleSheetsConfigs.Editor
 			try
 			{
 				ClientSecrets secrets = GoogleClientSecrets.Load(stream).Secrets;
-				FileDataStore dataStore = new FileDataStore(_tokenPath, true);
+				FileDataStore dataStore = new FileDataStore(TokenPath, true);
 				credential = GoogleWebAuthorizationBroker.AuthorizeAsync(secrets, _scopes, settings.UserName,
 						CancellationToken.None, dataStore)
 					.Result;
@@ -80,7 +105,7 @@ namespace DTech.GoogleSheetsConfigs.Editor
 			}
 			finally
 			{
-				Debug.Log($"Credential file saved to: {_tokenPath}");
+				Debug.Log($"Credential file saved to: {TokenPath}");
 			}
 
 			return true;
