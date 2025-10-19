@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0450122beea764826a60e30279f46ee1, type: 3}
+  m_Name: TestConfig
+  m_EditorClassIdentifier: 
+  <TableId>k__BackingField: 16ewx56cCqb4pb1Fdo1KvzYNrvaYiEf03PL-7JwDe1wc
+  <SheetName>k__BackingField: "\u041B\u0438\u0441\u04421"
+  <Id>k__BackingField: 
+  <TestValue>k__BackingField: 0
+  <TestValue2>k__BackingField: 0

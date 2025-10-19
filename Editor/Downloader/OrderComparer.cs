@@ -3,9 +3,9 @@ using System.Reflection;
 
 namespace DTech.GoogleSheetsConfigs.Editor
 {
-	internal sealed class OrderComparer : IComparer<ScriptableSheetBase>
+	internal sealed class OrderComparer : IComparer<ScriptableSheet>
 	{
-		public int Compare(ScriptableSheetBase x, ScriptableSheetBase y)
+		public int Compare(ScriptableSheet x, ScriptableSheet y)
 		{
 			var xOrderAttr = x.GetType().GetCustomAttribute<SheetOrderAttribute>();
 			var yOrderAttr = y.GetType().GetCustomAttribute<SheetOrderAttribute>();
