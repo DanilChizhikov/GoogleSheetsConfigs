@@ -6,8 +6,6 @@ namespace DTech.GoogleSheetsConfigs
 	public sealed class ColumnAttribute : Attribute
 	{
 		public string ColumnName { get; }
-
-		public int ValueIndex { get; set; }
 		
 		public ColumnAttribute(string columnName)
 		{

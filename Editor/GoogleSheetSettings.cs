@@ -1,6 +1,7 @@
+using UnityEditor;
 using UnityEngine;
 
-namespace DTech.GoogleSheetsConfigs
+namespace DTech.GoogleSheetsConfigs.Editor
 {
 	[CreateAssetMenu(menuName = "DTech/Google Sheets Configs/Sheet Settings", fileName = nameof(GoogleSheetSettings))]
 	public sealed class GoogleSheetSettings : ScriptableObject
@@ -35,5 +36,29 @@ namespace DTech.GoogleSheetsConfigs
 			"\"client_secret\":\"" + _clientSecret + "\"," +
 			"\"redirect_uris\":[\"urn:ietf:wg:oauth:2.0:oob\"," +
 			"\"http://localhost\"]}}";
+
+		internal static GoogleSheetSettings Instance
+		{
+			get
+			{
+				if (_instance == null)
+				{
+					string[] guids = AssetDatabase.FindAssets($"t:{nameof(GoogleSheetSettings)}");
+					foreach (string guid in guids)
+					{
+						string path = AssetDatabase.GUIDToAssetPath(guid);
+						_instance = AssetDatabase.LoadAssetAtPath<GoogleSheetSettings>(path);
+						if (_instance != null)
+						{
+							break;
+						}
+					}
+				}
+				
+				return _instance;
+			}
+		}
+		
+		private static GoogleSheetSettings _instance;
 	}
 }
